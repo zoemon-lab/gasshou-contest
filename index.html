@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ガッショウコンクール｜合唱コンクールの準備から審査まで。練習場所（体育館・音楽室・多目的室…）と練習日のコマを入れると、どの学級もいい場所（ステージ・ピアノのある部屋）を同じ回数ずつ使えるローテーション表を自動で。本番は出演順のくじ、審査員ごとの観点別の採点（最高・最低をのぞく平均も）、学年ごとの順位と賞、結果の発表文と審査用紙の印刷</title>
+<meta name="description" content="学級：学年・組・曲名・作詞作曲・指揮者・伴奏者。練習場所：名前・ピアノあり・ステージ（本番の会場）・何学級まで同時に使えるか。練習のコマ：日付と時間帯（朝・昼・放課後など）。ローテーション：コマごとに各学級へ場所を割り当て、学級ごとの「よい場所（ステージ・ピアノ）」の回数がそろうように自動で（手直しも）。同じ学級が同じ場所に続かないように。出演順：学年ごとのくじ（くじ番号で再現できる）または学年をまぜる。審査：審査員・観点（声の響き・ハーモニー・表現・態度など）と配点。審査員ごと×学級ごとに点を入れる → 合計・平均・最高と最低をのぞく平均（審査員が多いとき）。順位：学年ごと／全体、同点のお知らせ、賞（金賞・銀賞・銅賞・指揮者賞・伴奏者賞）。出力：練習のローテーション表、プログラム（出演順・曲名）、審査用紙（審査員ごと）、結果の発表文、賞状の名前一覧。">
+<meta name="theme-color" content="#c026d3">
+<meta property="og:title" content="ガッショウコンクール｜合唱コンクールの準備から審査まで。練習場所（体育館・音楽室・多目的室…）と練習日のコマを入れると、どの学級もいい場所（ステージ・ピアノのある部屋）を同じ回数ずつ使えるローテーション表を自動で。本番は出演順のくじ、審査員ごとの観点別の採点（最高・最低をのぞく平均も）、学年ごとの順位と賞、結果の発表文と審査用紙の印刷">
+<meta property="og:type" content="website">
+<meta property="og:description" content="学級：学年・組・曲名・作詞作曲・指揮者・伴奏者。練習場所：名前・ピアノあり・ステージ（本番の会場）・何学級まで同時に使えるか。練習のコマ：日付と時間帯（朝・昼・放課後など）。ローテーション：コマごとに各学級へ場所を割り当て、学級ごとの「よい場所（ステージ・ピアノ）」の回数がそろうように自動で（手直しも）。同じ学級が同じ場所に続かないように。出演順：学年ごとのくじ（くじ番号で再現できる）または学年をまぜる。審査：審査員・観点（声の響き・ハーモニー・表現・態度など）と配点。審査員ごと×学級ごとに点を入れる → 合計・平均・最高と最低をのぞく平均（審査員が多いとき）。順位：学年ごと／全体、同点のお知らせ、賞（金賞・銀賞・銅賞・指揮者賞・伴奏者賞）。出力：練習のローテーション表、プログラム（出演順・曲名）、審査用紙（審査員ごと）、結果の発表文、賞状の名前一覧。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ガッショウコンクール">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#c026d3}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.fld>label{display:block;font-weight:800;font-size:13px;margin-bottom:4px}.fld .inp{width:100%}
+table.rt{border-collapse:collapse;font-size:12.5px}table.rt td,table.rt th{border:1px solid var(--line);padding:3px 5px;text-align:center;white-space:nowrap}table.rt th{background:#fdf4ff}table.rt td.g{background:#fae8ff;font-weight:800}table.rt td.p{background:#fdf2f8}table.rt td.c{cursor:pointer}
+table.sc{border-collapse:collapse;font-size:13px}table.sc td,table.sc th{border:1px solid var(--line);padding:2px;text-align:center}table.sc th{background:#fdf4ff}table.sc input{width:50px;text-align:center}
+.prog{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px;margin:4px 0}.prog b.n{font-size:22px;width:34px;text-align:center;color:var(--a)}
+.medal{font-weight:900}.gold{color:#ca8a04}.silver{color:#64748b}.bronze{color:#b45309}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">唱</div><div>ガッショウコンクール<small>練習割り当て・出演順・審査・表彰</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,UklGRk4MAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSJ4CAAABCjm2bauN9P+33NwTYO5hVNjcMfMIymMpmEGl1SF3zswQFWVclVn6WgtM0m0I73svIhxIkho3uxBURJJzh0Mv4KgMiXekHTgzPv3gw8JmXtAWPjyYHj9zICHpLbhG2RKSh65NPl9J84G0lee8dsiRQRuDV0ce7TxZz0tmKSOrIDOjlNQnnaOObPlGRolj+9LsRi6SdrMoQ5CZmohszF5qOyb1D1rknntvSk+/+4a7q3S80T2ONW/jg2vf/Va+GVFGJi0T+Xa37YKv13vueTlfaiJN5Pm5Gp1e3cGZ3lGdAz1Y1zUDeXUuzyg1k5Q5dQy1TNs9UXilAZrIxG5qDXrqRR9vA84XNrIkHJvLu9IYVeaMyYh6dbPftGZmbepI0uL1tNRmxeh0hPGNNGZ5w2S0G0MPlVcqCiBXnA6pY1ulIsiWDSWBJ5byQiFElnSIL7iXXa+K3UBoogx+sG8q7woMVTjQpbxcKpJwgHjuW4pEArm0z7O/nemdhDNH+xrl6VgomFD7iA873uQZGiimwffau1Ufmutuj/Hc+ztmeGD8rZ5Ve6+0iEarxm//WFpE83G7r9gLeaGQIlqawPvRMGHUwiM8vJVHTFC2DruQsFOdjTlZmXg+Q4aS7uCGRFRQ9KDjtepq1MXmOCFdXKgYk+fYN5bsX5aIC4ruP5MKNO1MR6DFRKfRMf0AHQ8+5EQGxRbRYZvoMPnvJ/4U/I3wv9f4v0v4v6v4/wv4/2v4/8v4cQV8XPQHxHX4cSl+XI2fF+DnNfB5GX5eiZ4X/wF5PX5dAr6ugl8Xgq9rwdfl8OuK8HVR+Loufl0avq4O3xeA72vA92Xg+0rwfTH4vh58XxK+rwrfF4bva6P35eHPFaCfi4A/14F+LuVPPlcDfy6IVlA4IIoJAAAwJgCdASpgAGAAPmEkj0UkIiEZyjUkQAYEs4BncmxsolgDeEsAv+wDwd71/N3DKxr9bOpf3Xvn8Ah3faBd5u+1/1fQ/65eaj6W/6LwmfvH+69gT+hf3f/o/dH8sGix6n/7/uF/zP+t/8P1uOpL/XFp7+BBE5n9PeAYmIH4LZCtKE199dUD1yODZb9PhS3Qd0HYRjATogY/eZCvX3sWRoaGq1mAJqbjo2zR93KRo7rof4QJeVwypsmbO0Dg1nDlDwtwgOXWmH7ZOaeDsrJC6zgTfr1j/Er3x3UvxGMcVYFPYQBGpeFs9lroQ8pJur/1ZUBRA4tzNAPex3ISav7SwnWUGzYrfj1uYbmeJi5dArSdZA8T5Egp4l0RkNqkp8WhOAPWhsSYejDwLhmxc6AEDBvt3jIkoxcO6umLwAD+/8MKaP/mId36NBGjkcTxJYe8V6tJknlKV4+WZB5ZgagF/0kSqKyWnAVWySb0B18t8nz2wvhvpU9MJJls6gLWxzzihVh11Ar36YC+LpOpRScMttF+D0IVBSrVsFJrutM9+fN+wYeUHf8I+CuGyK28CgskeHZMVvY+6+fcA7JGjmFYofuLd2dq0747lQc64WYnIhVQj63sQRGUUqwtf4FRMkEPsfgieXObpvJTQ9ofpmsxRxGqeotkQV+Dp69pW+fhWnxvqsbo54isQFnS4mgwnXNp3BN7W6MZQ+bU0Txli7JuAqAKfAXDEolxXgFmQPO3aNTpUglAmaEXg2wXror+9+to+QFyqE27oCX3dWELMoPzIHz1bl4HVA3z/EOHNo//EpAHTbs8QpSMy7ZlExUBAquxLypK1jzUyvkZ7Fm6s5gZIzZYMLKvzBtx1Rgx0we110ZF3WL8RSxmWf+Dt9QPB5GVNOx57KXdL671tVpD8WZ6igu2/+xMxqbb0pqN6gpKESFLHMc/79V+EXDMSdf+XwMOeo1Ije+4Ve2R7jl547/+mhy7sFKFH55wXOz58uBoce47OT23ldLJK6d5hucZPtBHk1U0tko8L+UoCVvQSfvcc3zHLlfDyldciqNM1Kazjxfje9rNrgI13MAJOVZPzE4KGSD8UabSXRT/TJZzFNN8+K5GVf/s4cMbFhZr21FO3IbKyeAZhUrmK1Y25VdW+bicacjaBZ+yDjZl/zNnun6jF6Zlpw2zYPsq5ATOj0FNlAHIGbsEU8SWLiFxfdPp7jlKKMfbbGydBK+u/vTcT+AlvaLdTrjcIoz29ViTis3o8WQfFdtJvPA3TRTy0PTcG2aNWV/vjn8AvSKuM75MwrFtP0f8U/oiXSWq44GzQwf6BzU8O3A4XMOGxQJlrJXtzHMzWVpt0FBH4FlFoWgBz99uUxS7kdm3x8ZaGWBwI0II8HOMTSIlZLm4oQN8x3EgvZbgxsOeTZF0aj5d3/0XEwQHo3s5DDFkw/qD2JodGocQAbIiaVAu8PhH1Z6kewu0fDinxHP8RMEv+q6iHNNT8ktYzC+0WdtInsibdDvVTcmSlgdmGvUa1624wDr0lnngYkedJ7ImaRqVjleeb+oJK/YwLT5CNrvNyMyKuWmlOEfKgI9iriuNpclVPYhocaf60hfW+hbjZDPl9QU1gECeyGxrw3EYdRIo4GQFG5irBywEu0IrZO0Zh35hAgue7o/Zt6yJr62NqV/jgi7mLA40SId9kTixsqJAgVJ35l0Jrc1bcZiI6JgJpXmSDWu0ntK0ZYq0qP5z8UFgP8GFEQfViXdL8dWbfpldOR08TQBKobxMRbmZZeUpdbmZusxu4idAnZksosmMaE1avSx0EDvYXS594MDS6bDPTO2EaIgraF1FA0dbYgtXUxV1YKJ03Ffp2V0p+EW7Ium/ePxp+3+bDoMbuSXZhlCN/3hmeKpIqsxvuSTPcALlMBNWER06ahExhrk++QtmiLklvb6f3OMiJUWEtjDNoG/FKgN2N4UFrlgMW4FkONWRsKweMyYyAm+ryEGev33GulID+X3VG0aNnkn8nYrxT/niu3vfB6lfXmbm1/dvuNkmf+G0N6UVo4GxM1NZpV6bduyXo1IAbkk4Nb0SC02HfPj7dWWOkVBBHfVY/8XBwDA+qaW24odHkTCGo0d/wgR+X1Ud5t9+b3NjP0bL9ExWwFXSx0bC+5pS220Jflh8OR0W0Iu7ns2UB3pkDopwfLNWFThcXEDmFwHUdxRJWYk/aIAvQMV3Hbc0cA2YI7OnViYMV/IcPijGtqG8NrWHsb1Qx2GH5xvSeIs73BqtOmq0ux/EWvkPwOC1jdQo/DxnOkDiYbLA8egF2+NvbvjekdGwQS0sPie8GQILCyBJ9g0AYHevTn8nvDzhwXg6ZNYWpFxAix+B+yXENJAN6VrdIqa8iWf0A/M5W78x1fFyhd0Crr5fJPY++ZHoULVCIMA3fqxWIC8qJMHzz26r3bpJISUxmg/X9eHYrhq5KvrM6RKehwSmSKc3h1eKtn1qffyd3uKFtFyQJhYx0UxrTjUnEAILmiLU+o04B6Ub+1tnGcyvSbkO3WOGTYHiOE3rak4nF77Ztvk803Dtff0Ii8XPmeF0/DattmMnP2j33NeOGs291W13OgpF+aFJqZW0Zcm5o1F6fHMuXjgMGdp56xD7Zm1Sstbr063pSC0S98rQr/j0a/KLK5Xl6q23soct7EOQ58wJut6mxKg9G/lsZ0zNE3aBl3gJiFO+FVH8oePoahfxuq2AcLH1XfRv+wxzQViJOxbHt7tDBC3hBr2pO2BeS+5j6p8ZQoD5jt6xSc2fg3DQHu4dpI+buIClflrJQufFJ/+fEJ+6nxyYAAWhr3SedwqbjGOtAVB/emj8px4OP3P5Q1d/v1RN+auYE12FeJf2reuc+OQm9ujWA7JPhXU9xNTA4gPKu5wM4cNBH8YhwJWNslMN5Cc6rqS8aPLCpfEeTG3J6xJn/zCntDPGLVjuDHWiJzkYDqPOGL6Jvnv6tbSiqq4QtOzZBJ9nmzfTLWmiG3V38a/qNn/cwg4LRit/1yqrQSDGJxwZ5OFmxSuS35Je0W0rl17M9J3I3IDLTDTdKTjgHsqwnPrE0Ji/VQ5eYDk7pCDO9U9XjgA3gWL4GOw4L9ajf258u4LyYAE+3FEa7TRkrraUQMF9Xg2lqrSvCe/J3Udn/P7qB2I2ojf7Rng2B7RInC84vHYO8NWkD7gs/30ClxPfk9jI+Vu8u5VEGK18F0qvzpsDVCE+bSkRj/5eLW3AyBVY2iCf+IeAMsu95zkqYK55T3zamAA=';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+const KEY='gasshou-contest.v1';
+function defaults(){return {v:1,tab:'cls',title:'合唱コンクール',classes:[],places:[],slots:[],rot:{},order:[],draws:[],judges:[],crit:[],score:{},trim:true,rankBy:'grade',awards:{}}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const C=id=>S.classes.find(c=>c.id===id),PL=id=>S.places.find(p=>p.id===id);
+const cname=c=>`${c.grade}年${c.cls}組`;
+const good=p=>p&&(p.stage||p.piano);
+function rng(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+/* ローテーション：コマごとに割り当て。よい場所の回数と同じ場所の回数をそろえる */
+function makeRot(seed){const R=rng(seed||1);const rot={};const goodN={},seen={};S.classes.forEach(c=>{goodN[c.id]=0;seen[c.id]={}});let prev={};
+ S.slots.forEach(sl=>{const cls=[...S.classes].sort((a,b)=>goodN[a.id]-goodN[b.id]||R()-.5);const used={};const A={};
+  cls.forEach(c=>{const opts=S.places.filter(p=>(used[p.id]||0)<(+p.cap||1)).map(p=>({p,s:(good(p)?100-goodN[c.id]*40:0)+(p.stage?30-goodN[c.id]*10:0)-(seen[c.id][p.id]||0)*15-(prev[c.id]===p.id?50:0)+R()*5})).sort((a,b)=>b.s-a.s);const pick=opts[0];if(pick){A[c.id]=pick.p.id;used[pick.p.id]=(used[pick.p.id]||0)+1;if(good(pick.p))goodN[c.id]++;seen[c.id][pick.p.id]=(seen[c.id][pick.p.id]||0)+1}else A[c.id]='';});
+  rot[sl.id]=A;prev=A});return rot}
+function rotStats(){const g={},st={},n={};S.classes.forEach(c=>{g[c.id]=0;st[c.id]=0;n[c.id]=0});S.slots.forEach(sl=>{const A=S.rot[sl.id]||{};S.classes.forEach(c=>{const p=PL(A[c.id]);if(p){n[c.id]++;if(good(p))g[c.id]++;if(p.stage)st[c.id]++}})});return {g,st,n}}
+function crMax(){return sum(S.crit.map(c=>+c.max||0))}
+const SC=(j,c,k)=>S.score[j+'|'+c+'|'+k];
+function judgeTotal(j,c){const v=S.crit.map(k=>SC(j,c,k.id));if(v.every(x=>x===''||x==null))return null;return sum(v.map(x=>+x||0))}
+function result(c){const T=S.judges.map(j=>judgeTotal(j.id,c.id)).filter(x=>x!=null);if(!T.length)return null;const tot=sum(T);const avg=tot/T.length;let tavg=avg;if(S.trim&&T.length>=4){const s=[...T].sort((a,b)=>a-b);tavg=sum(s.slice(1,-1))/(s.length-2)}const byC={};S.crit.forEach(k=>{const v=S.judges.map(j=>SC(j.id,c.id,k.id)).filter(x=>x!==''&&x!=null).map(Number);byC[k.id]=v.length?sum(v)/v.length:null});return {n:T.length,tot,avg,tavg,byC,key:S.trim&&T.length>=4?tavg:avg}}
+function ranking(){const groups=S.rankBy==='grade'?[...new Set(S.classes.map(c=>c.grade))].sort():['all'];return groups.map(g=>{const L=S.classes.filter(c=>g==='all'||c.grade===g).map(c=>({c,r:result(c)})).filter(x=>x.r).sort((a,b)=>b.r.key-a.r.key);let rk=0,last=null;L.forEach((x,i)=>{const k=Math.round(x.r.key*1000);if(k!==last){rk=i+1;last=k}x.rank=rk});return {g,L}})}
+const MED=['金賞','銀賞','銅賞'];
+function render(){$('#tabs').innerHTML=[['cls','学級と場所'],['rot','練習ローテ'],['order','出演順'],['score','審査'],['res','結果']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');({cls:vCls,rot:vRot,order:vOrder,score:vScore,res:vRes})[S.tab]()}
+function vCls(){$('#main').innerHTML=`<div class="card"><label class="fld"><span>名前</span><input class="inp" id="title" value="${esc(S.title)}"></label>${S.classes.length?'':'<div class="row"><button class="btn ghost sm" data-act="demo">例を入れる</button></div>'}</div>
+ <div class="card"><h2>学級と曲 <span class="sub">${S.classes.length}</span></h2><div class="tblw"><table class="sc" style="width:100%"><tr><th>学年</th><th>組</th><th>曲名</th><th>作詞・作曲</th><th>指揮者</th><th>伴奏者</th><th></th></tr>${S.classes.map(c=>`<tr><td><input class="inp" data-c="${c.id}|grade" value="${esc(c.grade)}" style="width:40px"></td><td><input class="inp" data-c="${c.id}|cls" value="${esc(c.cls)}" style="width:40px"></td><td><input class="inp" data-c="${c.id}|song" value="${esc(c.song||'')}" style="width:100%;min-width:120px"></td><td><input class="inp" data-c="${c.id}|by" value="${esc(c.by||'')}" style="width:100%;min-width:100px"></td><td><input class="inp" data-c="${c.id}|cond" value="${esc(c.cond||'')}" style="width:80px"></td><td><input class="inp" data-c="${c.id}|pia" value="${esc(c.pia||'')}" style="width:80px"></td><td><button class="xbtn" data-cdel="${c.id}">×</button></td></tr>`).join('')}</table></div>
+ <div class="row" style="margin-top:6px"><span class="small">学年</span><input class="inp" id="gA" value="1 2 3" style="width:80px"><span class="small">組数</span><input class="inp" type="number" id="gC" value="4" style="width:56px"><button class="btn sm" data-act="mkClasses">学級を作る</button></div></div>
+ <div class="card"><h2>練習場所</h2>${S.places.map(p=>`<div class="row" style="margin:3px 0"><input class="inp" data-p="${p.id}|name" value="${esc(p.name)}" style="width:130px"><label class="ck"><input type="checkbox" data-pk="${p.id}|stage" ${p.stage?'checked':''}> ステージ（本番会場）</label><label class="ck"><input type="checkbox" data-pk="${p.id}|piano" ${p.piano?'checked':''}> ピアノ</label><span class="small">同時に</span><input class="inp" type="number" min="1" data-p="${p.id}|cap" value="${p.cap||1}" style="width:50px"><span class="small">学級</span><button class="xbtn" data-pdel="${p.id}">×</button></div>`).join('')}<button class="btn sm" data-act="addPlace">＋ 場所</button><p class="small muted">各学級の教室も1つの場所として「自分の教室（${'同時に'}を学級の数）」を入れておくと、場所が足りないときの受け皿になります。</p></div>`;$('#title').onchange=e=>{S.title=e.target.value;save()}}
+function vRot(){const st=rotStats();$('#main').innerHTML=`<div class="card"><h2>練習のコマ <span class="sub">${S.slots.length}</span></h2><div class="chips">${S.slots.map(s=>`<span class="chip">${s.date?jpD(s.date):''} ${esc(s.t)} <button class="xbtn" data-sldel="${s.id}">×</button></span>`).join('')}</div><div class="row" style="margin-top:6px"><input class="inp" type="date" id="slD"><span class="small">〜</span><input class="inp" type="date" id="slE"><label class="ck"><input type="checkbox" id="slM" checked> 朝</label><label class="ck"><input type="checkbox" id="slL"> 昼</label><label class="ck"><input type="checkbox" id="slA" checked> 放課後</label><label class="ck"><input type="checkbox" id="slW" checked> 土日をのぞく</label><button class="btn sm" data-act="addSlots">コマを作る</button></div></div>
+ <div class="card"><div class="row"><h2 style="margin:0">ローテーション表</h2><button class="btn main sm" data-act="mkRot">自動で割り当て</button><button class="btn sm" data-act="printRot">印刷</button></div><p class="small muted">マスをタップすると場所が変わります。色：<span style="background:#fae8ff;padding:0 4px">ステージ</span> <span style="background:#fdf2f8;padding:0 4px">ピアノ</span></p>
+ <div class="tblw"><table class="rt"><tr><th>コマ</th>${S.classes.map(c=>`<th>${cname(c)}</th>`).join('')}</tr>${S.slots.map(sl=>`<tr><th>${sl.date?jpD(sl.date):''}<br>${esc(sl.t)}</th>${S.classes.map(c=>{const p=PL((S.rot[sl.id]||{})[c.id]);return `<td class="c ${p?.stage?'g':p?.piano?'p':''}" data-rc="${sl.id}|${c.id}">${esc(p?.name||'—')}</td>`}).join('')}</tr>`).join('')}<tr><th>ステージ</th>${S.classes.map(c=>`<td>${st.st[c.id]}</td>`).join('')}</tr><tr><th>ステージ・ピアノ</th>${S.classes.map(c=>`<td><b>${st.g[c.id]}</b></td>`).join('')}</tr></table></div>
+ ${S.slots.length?(()=>{const v=Object.values(st.g);const mx=Math.max(...v),mn=Math.min(...v);return `<p class="small ${mx-mn>1?'':'muted'}">よい場所の回数：多い学級 ${mx}回・少ない学級 ${mn}回${mx-mn>1?'（差が2回以上あります）':'（そろっています）'}</p>`})():''}
+ ${dupCheck()}</div>`}
+function dupCheck(){const L=[];S.slots.forEach(sl=>{const A=S.rot[sl.id]||{};const c={};Object.values(A).forEach(p=>{if(p)c[p]=(c[p]||0)+1});Object.entries(c).forEach(([p,n])=>{const pl=PL(p);if(pl&&n>(+pl.cap||1))L.push(`${sl.date?jpD(sl.date):''}${sl.t}：${pl.name}に${n}学級`)})});return L.length?`<div class="warnbox">${L.map(esc).join('<br>')}</div>`:''}
+function orderList(){return S.order.map(C).filter(Boolean)}
+function vOrder(){const L=orderList();$('#main').innerHTML=`<div class="card"><h2>出演順</h2><div class="row"><label class="small">くじ番号 <input class="inp" id="seed" value="${Math.floor(1000+Math.random()*9000)}" style="width:90px"></label><select class="inp" id="omode" style="width:auto"><option value="g">学年の順（1年→3年）、学年の中はくじ</option><option value="gr">学年の逆順（3年→1年）、学年の中はくじ</option><option value="all">全部くじ</option></select><button class="btn main" data-act="draw">くじを引く</button></div></div>
+ ${L.length?`<div class="card">${L.map((c,i)=>`<div class="prog"><b class="n">${i+1}</b><div style="flex:1"><b>${cname(c)}</b>　「${esc(c.song||'')}」<div class="small muted">${esc(c.by||'')}　指揮 ${esc(c.cond||'')}　伴奏 ${esc(c.pia||'')}</div></div><button class="btn sm ghost" data-oup="${i}">↑</button></div>`).join('')}<div class="row"><button class="btn sm" data-act="printProg">プログラムを印刷</button></div></div>`:''}
+ ${S.draws.length?`<div class="card"><h3 style="margin-top:0">くじの記録</h3>${S.draws.map(d=>`<div class="small">${esc(d.at)}　くじ番号 <b>${esc(d.seed)}</b>　${esc(d.names)}</div>`).join('')}</div>`:''}`}
+function vScore(){const j=S.judges.find(x=>x.id===S.cj)||S.judges[0];const L=orderList().length?orderList():S.classes;
+ $('#main').innerHTML=`<div class="card"><h2>審査員と観点</h2><div class="chips">${S.judges.map(x=>`<span class="chip"><input class="inp" data-j="${x.id}" value="${esc(x.name)}" style="width:100px"> <button class="xbtn" data-jdel="${x.id}">×</button></span>`).join('')}<button class="btn sm" data-act="addJudge">＋ 審査員</button></div>
+ <div style="margin-top:6px">${S.crit.map(k=>`<span class="chip"><input class="inp" data-k="${k.id}|name" value="${esc(k.name)}" style="width:110px"><input class="inp" type="number" data-k="${k.id}|max" value="${k.max}" style="width:50px">点 <button class="xbtn" data-kdel="${k.id}">×</button></span>`).join('')}<button class="btn sm" data-act="addCrit">＋ 観点</button><span class="small">　満点 ${crMax()}</span></div>
+ <div class="row" style="margin-top:6px"><label class="ck"><input type="checkbox" id="trim" ${S.trim?'checked':''}> 審査員が4人以上なら、最高と最低をのぞいた平均で順位</label><button class="btn sm" data-act="printSheet">審査用紙を印刷</button></div></div>
+ ${j?`<div class="card"><div class="row">${S.judges.map(x=>`<button class="btn sm ${x===j?'main':''}" data-cj="${x.id}">${esc(x.name)} ${S.classes.every(c=>judgeTotal(x.id,c.id)!=null)?'✓':''}</button>`).join('')}</div><div class="tblw"><table class="sc" style="margin-top:6px"><tr><th>順</th><th>学級</th>${S.crit.map(k=>`<th>${esc(k.name)}<br><small>/${k.max}</small></th>`).join('')}<th>計</th></tr>${L.map((c,i)=>`<tr><td>${orderList().length?i+1:''}</td><td>${cname(c)}</td>${S.crit.map(k=>{const v=SC(j.id,c.id,k.id);return `<td><input type="number" min="0" max="${k.max}" data-s="${j.id}|${c.id}|${k.id}" value="${v??''}" style="${v!=null&&v!==''&&+v>+k.max?'background:#fee2e2':''}"></td>`}).join('')}<td><b>${judgeTotal(j.id,c.id)??''}</b></td></tr>`).join('')}</table></div><p class="small muted">Enterで右（行の終わりは次の学級）へ。赤は満点をこえています。</p></div>`:''}`;$('#trim').onchange=e=>{S.trim=e.target.checked;save();render()}}
+function vRes(){const RK=ranking();$('#main').innerHTML=`<div class="card"><div class="row"><select class="inp" id="rankBy" style="width:auto"><option value="grade" ${S.rankBy==='grade'?'selected':''}>学年ごとの順位</option><option value="all" ${S.rankBy==='all'?'selected':''}>全体の順位</option></select><span style="flex:1"></span><button class="btn sm" data-act="printRes">結果を印刷</button><button class="btn sm" data-act="copyAnn">発表文をコピー</button></div></div>
+ ${RK.map(({g,L})=>`<div class="card"><h2>${g==='all'?'全体':g+'年'}</h2><table class="sc" style="width:100%"><tr><th>順位</th><th>学級</th><th>曲</th>${S.crit.map(k=>`<th>${esc(k.name)}</th>`).join('')}<th>平均</th>${S.trim&&S.judges.length>=4?'<th>最高・最低をのぞく</th>':''}<th>賞</th></tr>${L.map((x,i)=>{const tie=L.some(y=>y!==x&&y.rank===x.rank);return `<tr><td><b>${x.rank}</b>${tie?'<br><small style="color:#dc2626">同点</small>':''}</td><td><b>${cname(x.c)}</b></td><td class="small">${esc(x.c.song||'')}</td>${S.crit.map(k=>`<td>${x.r.byC[k.id]!=null?x.r.byC[k.id].toFixed(1):''}</td>`).join('')}<td>${x.r.avg.toFixed(2)}</td>${S.trim&&S.judges.length>=4?`<td><b>${x.r.tavg.toFixed(2)}</b></td>`:''}<td class="medal ${['gold','silver','bronze'][x.rank-1]||''}">${MED[x.rank-1]||''}</td></tr>`}).join('')}</table></div>`).join('')}
+ <div class="card"><h2>個人の賞</h2><div class="grid2"><label class="fld"><span>指揮者賞</span><select class="inp" data-aw="cond"><option value="">—</option>${S.classes.filter(c=>c.cond).map(c=>`<option value="${c.id}" ${S.awards.cond===c.id?'selected':''}>${cname(c)} ${esc(c.cond)}</option>`).join('')}</select></label><label class="fld"><span>伴奏者賞</span><select class="inp" data-aw="pia"><option value="">—</option>${S.classes.filter(c=>c.pia).map(c=>`<option value="${c.id}" ${S.awards.pia===c.id?'selected':''}>${cname(c)} ${esc(c.pia)}</option>`).join('')}</select></label></div></div>`;$('#rankBy').onchange=e=>{S.rankBy=e.target.value;save();render()}}
+function announce(){const RK=ranking();return `${S.title} 結果発表\n\n${RK.map(({g,L})=>`【${g==='all'?'全体':g+'年'}】\n${L.filter(x=>x.rank<=3).map(x=>`${MED[x.rank-1]}　${cname(x.c)}「${x.c.song||''}」`).join('\n')}`).join('\n\n')}${S.awards.cond?`\n\n指揮者賞　${cname(C(S.awards.cond))} ${C(S.awards.cond).cond}`:''}${S.awards.pia?`\n伴奏者賞　${cname(C(S.awards.pia))} ${C(S.awards.pia).pia}`:''}\n\nどの学級も、心をひとつにしたすばらしい歌声でした。`}
+const ACT={mkClasses(){const G=$('#gA').value.split(/[\s,]+/).filter(Boolean);const n=+$('#gC').value||1;G.forEach(g=>{for(let k=1;k<=n;k++)if(!S.classes.some(c=>c.grade===g&&c.cls===String(k)))S.classes.push({id:uid(),grade:g,cls:String(k),song:'',by:'',cond:'',pia:''})});save();render()},
+ addPlace(){S.places.push({id:uid(),name:'新しい場所',stage:false,piano:false,cap:1});save();render()},
+ addSlots(){const a=$('#slD').value,b=$('#slE').value||a;if(!a){toast('日付を入れてください');return}const ts=[['slM','朝'],['slL','昼'],['slA','放課後']].filter(([id])=>$('#'+id).checked).map(x=>x[1]);for(const d=parseD(a);ymd(d)<=b;d.setDate(d.getDate()+1)){if($('#slW').checked&&(d.getDay()===0||d.getDay()===6))continue;ts.forEach(t=>S.slots.push({id:uid(),date:ymd(d),t}))}save();render()},
+ mkRot(){S.rot=makeRot(Date.now()%1e9);save();render()},
+ printRot(){printHTML(`<h3>${esc(S.title)} 練習ローテーション</h3><table border="1" cellpadding="3" style="border-collapse:collapse;width:100%;font-size:9pt;text-align:center"><tr><th>コマ</th>${S.classes.map(c=>`<th>${cname(c)}</th>`).join('')}</tr>${S.slots.map(sl=>`<tr><th style="white-space:nowrap">${sl.date?jpD(sl.date):''} ${esc(sl.t)}</th>${S.classes.map(c=>{const p=PL((S.rot[sl.id]||{})[c.id]);return `<td style="${p?.stage?'background:#eee;font-weight:700':''}">${esc(p?.name||'')}</td>`}).join('')}</tr>`).join('')}</table>`,'A4 landscape','8mm')},
+ draw(){const seed=+$('#seed').value||1;const R=rng(seed);const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const m=$('#omode').value;let L;if(m==='all')L=sh(S.classes);else{const G=[...new Set(S.classes.map(c=>c.grade))].sort();if(m==='gr')G.reverse();L=G.flatMap(g=>sh(S.classes.filter(c=>c.grade===g)))}S.order=L.map(c=>c.id);const n=new Date();S.draws.push({at:`${jpD(ymd(n))} ${n.getHours()}:${pad2(n.getMinutes())}`,seed:String(seed),names:L.map(cname).join('→')});save();render()},
+ printProg(){printHTML(`<h1 style="text-align:center;font-size:22pt">${esc(S.title)}</h1><h3 style="text-align:center">プログラム</h3><table style="width:100%;border-collapse:collapse;font-size:12pt">${orderList().map((c,i)=>`<tr style="border-bottom:.3mm solid #999"><td style="width:12mm;font-size:16pt;text-align:center">${i+1}</td><td style="width:28mm"><b>${cname(c)}</b></td><td><b>「${esc(c.song||'')}」</b><div style="font-size:9.5pt">${esc(c.by||'')}</div></td><td style="font-size:10pt;width:55mm">指揮　${esc(c.cond||'')}<br>伴奏　${esc(c.pia||'')}</td></tr>`).join('')}</table>`,'A4 portrait','15mm')},
+ addJudge(){S.judges.push({id:uid(),name:`審査員${S.judges.length+1}`});save();render()},addCrit(){S.crit.push({id:uid(),name:'観点',max:10});save();render()},
+ printSheet(){const L=orderList().length?orderList():S.classes;printHTML(S.judges.map(j=>`<div style="page-break-after:always"><h3>${esc(S.title)} 審査用紙　審査員：${esc(j.name)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:11pt;text-align:center"><tr><th>順</th><th>学級</th><th>曲名</th>${S.crit.map(k=>`<th>${esc(k.name)}<br>(${k.max})</th>`).join('')}<th>計(${crMax()})</th><th style="width:45mm">ひとこと</th></tr>${L.map((c,i)=>`<tr style="height:13mm"><td>${i+1}</td><td>${cname(c)}</td><td style="font-size:9pt">${esc(c.song||'')}</td>${S.crit.map(()=>'<td></td>').join('')}<td></td><td></td></tr>`).join('')}</table></div>`).join(''),'A4 landscape','10mm')},
+ printRes(){printHTML(`<h2>${esc(S.title)} 結果</h2>${ranking().map(({g,L})=>`<h3>${g==='all'?'全体':g+'年'}</h3><table border="1" cellpadding="4" style="border-collapse:collapse;width:100%;font-size:10.5pt;text-align:center"><tr><th>順位</th><th>学級</th><th>曲</th>${S.crit.map(k=>`<th>${esc(k.name)}</th>`).join('')}<th>平均</th><th>賞</th></tr>${L.map(x=>`<tr><td>${x.rank}</td><td>${cname(x.c)}</td><td>${esc(x.c.song||'')}</td>${S.crit.map(k=>`<td>${x.r.byC[k.id]?.toFixed(1)??''}</td>`).join('')}<td>${x.r.key.toFixed(2)}</td><td>${MED[x.rank-1]||''}</td></tr>`).join('')}</table>`).join('')}`,'A4 portrait','12mm')},
+ copyAnn(){copyText(announce(),'発表文をコピーしました')},
+ demo(){S.title='校内合唱コンクール';['1','2','3'].forEach(g=>{for(let k=1;k<=3;k++)S.classes.push({id:uid(),grade:g,cls:String(k),song:['風の通り道','はじまりの空','明日へのうた','ひかりの中で','ともに歩こう','ふるさとの丘','夢のつばさ','旅立ちの朝','この星に生まれて'][(+g-1)*3+k-1],by:'',cond:['青木','石川','上田','江口','大野','加藤','木村','工藤','小林'][(+g-1)*3+k-1],pia:['安藤','池田','内田','遠藤','岡田','金子','菊地','久保','後藤'][(+g-1)*3+k-1]})});
+  [['体育館ステージ',true,true,1],['音楽室',false,true,1],['多目的室',false,true,1],['各教室',false,false,9]].forEach(([name,stage,piano,cap])=>S.places.push({id:uid(),name,stage,piano,cap}));const t=new Date();t.setDate(t.getDate()+3);let k=0;for(const d=new Date(t);k<6;d.setDate(d.getDate()+1)){if(d.getDay()===0||d.getDay()===6)continue;['朝','放課後'].forEach(tt=>S.slots.push({id:uid(),date:ymd(d),t:tt}));k++}S.rot=makeRot(42);
+  ['校長','教頭','音楽科','外部講師'].forEach(n=>S.judges.push({id:uid(),name:n}));[['声の響き',10],['ハーモニー',10],['表現',10],['態度・まとまり',10]].forEach(([name,max])=>S.crit.push({id:uid(),name,max}));
+  const R=rng(5);S.classes.forEach((c,ci)=>S.judges.forEach((j,ji)=>S.crit.forEach(k=>{S.score[j.id+'|'+c.id+'|'+k.id]=Math.min(10,Math.max(4,Math.round(6+(+c.grade)*0.6+((ci*7)%5)*0.4+(R()-.5)*2+(ji===3?-1:0))))})));
+  const RR=rng(2026);const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(RR()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};S.order=['1','2','3'].flatMap(g=>sh(S.classes.filter(c=>c.grade===g))).map(c=>c.id);S.draws.push({at:jpD(ymd(new Date())),seed:'2026',names:S.order.map(id=>cname(C(id))).join('→')});S.tab='rot';save();render()}};
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();return}
+ if(el=t.closest('[data-cdel]')){S.classes=S.classes.filter(c=>c.id!==el.dataset.cdel);save();render();return}
+ if(el=t.closest('[data-pdel]')){S.places=S.places.filter(p=>p.id!==el.dataset.pdel);save();render();return}
+ if(el=t.closest('[data-sldel]')){S.slots=S.slots.filter(s=>s.id!==el.dataset.sldel);delete S.rot[el.dataset.sldel];save();render();return}
+ if(el=t.closest('[data-rc]')){const [sl,c]=el.dataset.rc.split('|');const A=S.rot[sl]=S.rot[sl]||{};const ids=['',...S.places.map(p=>p.id)];A[c]=ids[(ids.indexOf(A[c]||'')+1)%ids.length];save();render();return}
+ if(el=t.closest('[data-oup]')){const i=+el.dataset.oup;if(i>0){[S.order[i-1],S.order[i]]=[S.order[i],S.order[i-1]];save();render()}return}
+ if(el=t.closest('[data-cj]')){S.cj=el.dataset.cj;save();render();return}
+ if(el=t.closest('[data-jdel]')){S.judges=S.judges.filter(j=>j.id!==el.dataset.jdel);save();render();return}
+ if(el=t.closest('[data-kdel]')){S.crit=S.crit.filter(k=>k.id!==el.dataset.kdel);save();render();return}
+ if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.c){const [id,f]=t.dataset.c.split('|');C(id)[f]=t.value;save()}
+ if(t.dataset.p){const [id,f]=t.dataset.p.split('|');PL(id)[f]=f==='cap'?Math.max(1,+t.value||1):t.value;save()}
+ if(t.dataset.pk){const [id,f]=t.dataset.pk.split('|');PL(id)[f]=t.checked;save()}
+ if(t.dataset.j){S.judges.find(j=>j.id===t.dataset.j).name=t.value;save()}
+ if(t.dataset.k){const [id,f]=t.dataset.k.split('|');S.crit.find(k=>k.id===id)[f]=f==='max'?+t.value||0:t.value;save();render()}
+ if(t.dataset.s){const k=t.dataset.s;if(t.value==='')delete S.score[k];else S.score[k]=+t.value;save();render();$(`[data-s="${k}"]`)?.focus()}
+ if(t.dataset.aw){S.awards[t.dataset.aw]=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.s){e.preventDefault();const L=$$('[data-s]');const i=L.indexOf(e.target);e.target.blur();setTimeout(()=>{const L2=$$('[data-s]');L2[i+1]?.focus();L2[i+1]?.select?.()},0)}});
+render();registerSW();
+</script>
+</body>
+</html>
