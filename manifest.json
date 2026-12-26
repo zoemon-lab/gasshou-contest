@@ -1,0 +1,27 @@
+{
+  "name": "ガッショウコンクール｜練習割り当て・出演順・審査・表彰",
+  "short_name": "ガッショウコンクール",
+  "description": "学級：学年・組・曲名・作詞作曲・指揮者・伴奏者。練習場所：名前・ピアノあり・ステージ（本番の会場）・何学級まで同時に使えるか。練習のコマ：日付と時間帯（朝・昼・放課後など）。ローテーション：コマごとに各学級へ場所を割り当て、学級ごとの「よい",
+  "id": "/gasshou-contest/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#c026d3",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
